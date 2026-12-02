@@ -109,7 +109,6 @@ ol.aims li {
   border-radius: 6px;
   padding: 1.25rem 1.35rem 1.5rem;
 }
-ol.aims li:last-child:nth-child(odd) { grid-column: 1 / -1; }
 ol.aims li::before {
   content: counter(aim);
   display: block;
@@ -156,10 +155,10 @@ h2.group { font-size: 1.15rem; color: var(--muted); font-weight: 400; margin: 0 
 
 /* Team color coding */
 :root {
-  --c-leadership: #005f69; --c-clinical: #c2406b; --c-research: #a85a1c; --c-coordination: #4b57b5; --c-alumni: #5f6d78;
+  --c-leadership: #005f69; --c-clinical: #b3262e; --c-research: #a85a1c; --c-coordination: #1f4a9e; --c-alumni: #5f6d78;
 }
 @media (prefers-color-scheme: dark) {
-  :root { --c-leadership: #3fd0dc; --c-clinical: #ff7fa6; --c-research: #ffa75a; --c-coordination: #8c9bff; --c-alumni: #9eabb5; }
+  :root { --c-leadership: #3fd0dc; --c-clinical: #ff7d84; --c-research: #ffa75a; --c-coordination: #7fa8ff; --c-alumni: #9eabb5; }
 }
 .cat-leadership { --cat: var(--c-leadership); }
 .cat-clinical { --cat: var(--c-clinical); }
@@ -270,6 +269,63 @@ a.program-card:focus-visible { outline: 3px solid var(--cat, var(--accent)); out
 @media (max-width: 62rem) { .team-grid.four { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .page .callout { margin-top: 1.25rem; }
 
+.project-simple h3 + p { margin-top: 1rem; }
+
+/* Aims: three boxes on top, two centered below, all the same size */
+ol.aims { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+ol.aims li { grid-column: span 2; }
+ol.aims li:nth-child(4) { grid-column: 2 / span 2; }
+ol.aims li:nth-child(5) { grid-column: 4 / span 2; }
+@media (max-width: 56rem) {
+  ol.aims { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  ol.aims li, ol.aims li:nth-child(4) { grid-column: auto; }
+  ol.aims li:nth-child(5) { grid-column: 1 / -1; justify-self: center; width: calc(50% - .625rem); }
+}
+@media (max-width: 36rem) {
+  ol.aims { grid-template-columns: 1fr; }
+  ol.aims li:nth-child(5) { width: auto; justify-self: stretch; }
+}
+
+/* Logo to the right of a program card title */
+.card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: .9rem; margin-bottom: .6rem; }
+.card-head h3 { flex: 1 1 auto; min-width: 0; margin: 0; }
+.card-logo { flex: 0 0 auto; width: 6.5rem; height: auto; }
+@media (prefers-color-scheme: dark) {
+  .card-logo { background: #f3f4f6; border-radius: .5rem; padding: .3rem .45rem; }
+}
+
+.nowrap { white-space: nowrap; }
+
+/* Clinical overview: stacked cards, text left, image right */
+.program-list { display: grid; gap: 1.5rem; margin-top: 1.5rem; }
+a.program-wide { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem 2.5rem; padding: 1.75rem; }
+.program-wide .program-text { flex: 1 1 18rem; }
+.program-wide h3 { font-size: 1.6rem; }
+.program-wide p { font-size: 1rem; max-width: 34rem; }
+.program-wide .program-media { flex: 0 1 var(--mw, 22rem); min-width: 0; }
+.program-wide .program-media img { display: block; width: 100%; height: auto; border-radius: .6rem; }
+.program-wide .program-media img[src$=".png"][alt^="DBT-E"] { border-radius: 0; }
+@media (prefers-color-scheme: dark) {
+  .program-wide .program-media img[alt^="DBT-E"] { background: #f3f4f6; border-radius: .6rem; padding: .6rem .9rem; }
+}
+
+/* Keep text left and image right down to tablet widths; stack only on phones */
+a.program-wide { flex-wrap: nowrap; }
+.program-wide .program-text { flex: 1 1 12rem; min-width: 0; }
+@media (max-width: 36rem) {
+  a.program-wide { flex-wrap: wrap; }
+  .program-wide .program-media { flex: 1 1 100%; }
+}
+
+/* Page images: size can vary per page; opaque photos get rounded corners and no panel */
+.page-logo { width: var(--lw, clamp(11rem, 24vw, 17rem)); max-width: 100%; }
+.page-logo.page-photo { border-radius: .6rem; background: none; padding: 0; }
+
+/* Team photo: stays pinned while the page content scrolls over it */
+.hero-photo { position: sticky; top: 0; z-index: 0; height: clamp(16rem, 52vh, 34rem); overflow: hidden; background: #cfd8dc; }
+.hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 8%; display: block; }
+main.over-hero { position: relative; z-index: 1; background: var(--bg); box-shadow: 0 -14px 30px rgba(0,0,0,.14); }
+
 </style>
 </head>
 <body>
@@ -282,7 +338,7 @@ a.program-card:focus-visible { outline: 3px solid var(--cat, var(--accent)); out
       <a href="team.html">Our Team</a>
       <a href="clinical.html">Clinical Programs</a>
       <a href="research.html">Research Projects</a>
-      <a href="publications.html">Key Publications</a>
+      <a href="publications.html">Program News</a>
       <a href="contact.html">Contact</a>
     </nav>
   </div>
@@ -311,7 +367,7 @@ a.program-card:focus-visible { outline: 3px solid var(--cat, var(--accent)); out
     <div class="wrap">
       <section id="about">
         <h2>About</h2>
-        <p>The Pediatric Population Health in Action program sits within the Division of Child and Adolescent Psychiatry at Massachusetts General Hospital and spans research, clinical care, and training across Harvard Medical School. Our work spans the science of early-life adversity from the molecular level — examining epigenetic mechanisms and biological stress pathways — to the population level, tracking health outcomes across large birth cohorts and designing systems-level interventions. Our program partners closely with the <a href="https://www.broadtraumainitiative.org/">Broad Trauma Initiative</a>.</p>
+        <p>The Pediatric Population Health in Action program, within the Division of Child and Adolescent Psychiatry at Massachusetts General Hospital, spans research, clinical care, and training. Our work spans the science of early-life adversity and trauma from the molecular level — examining adversity and trauma-associated mechanisms (e.g., epigenetic pathways) — to the population level, tracking health outcomes across large birth cohorts and designing systems-level interventions.</p>
         <p>Childhood adversity and trauma are highly prevalent in the U.S. general population. Such experiences are associated with a broad range of developmental, mental, and physical health challenges — though they are not deterministic. Prevention and multilevel interventions, informed by the science of biobehavioral pathways, are central to improving population health.</p>
       </section>
     </div>
